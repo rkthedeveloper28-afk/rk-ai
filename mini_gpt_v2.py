@@ -4,8 +4,8 @@ import os
 import random
 import re
 
-HIDDEN_DIM = 96
-EPOCHS = 300
+HIDDEN_DIM = 448
+EPOCHS = 700
 LR = 0.08
 
 with open("dataset.txt", "r", encoding="utf-8") as f:
