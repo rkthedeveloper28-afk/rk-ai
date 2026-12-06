@@ -47,7 +47,7 @@
 
     .app {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -65,11 +65,7 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo {
       width: 34px;
@@ -81,14 +77,9 @@
       font-size: 0.9rem;
       display: grid;
       place-items: center;
-      letter-spacing: 0.5px;
     }
 
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
+    .brand-title { font-size: 1.15rem; font-weight: 700; }
 
     .status-pill {
       display: inline-flex;
@@ -99,21 +90,11 @@
       margin-top: 2px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #f59e0b;
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
     .dot.online { background: #22c55e; }
     .dot.error { background: #ef4444; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       background: var(--surface-alt);
@@ -123,9 +104,7 @@
       padding: 6px 11px;
       font-size: 0.8rem;
       cursor: pointer;
-      transition: 0.15s;
     }
-
     .icon-btn:hover { border-color: var(--accent); }
 
     .chat-area {
@@ -137,25 +116,9 @@
       gap: 16px;
     }
 
-    .welcome {
-      margin: auto;
-      text-align: center;
-      max-width: 460px;
-      padding: 20px;
-    }
-
-    .welcome h2 {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
-      color: var(--accent);
-    }
-
-    .welcome p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 18px;
-    }
+    .welcome { margin: auto; text-align: center; max-width: 480px; padding: 20px; }
+    .welcome h2 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
+    .welcome p { font-size: 0.92rem; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
 
     .grid-prompts {
       display: grid;
@@ -172,45 +135,18 @@
       cursor: pointer;
       color: var(--text);
       font-size: 0.85rem;
-      transition: 0.15s;
     }
+    .prompt-card:hover { border-color: var(--accent); }
+    .prompt-card span { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 3px; }
 
-    .prompt-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
+    .msg { display: flex; flex-direction: column; max-width: 85%; animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .prompt-card span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .msg {
-      display: flex;
-      flex-direction: column;
-      max-width: 82%;
-      animation: fadeIn 0.18s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-
-    .msg.ai {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.ai { align-self: flex-start; align-items: flex-start; }
 
     .bubble {
-      padding: 11px 15px;
+      padding: 12px 15px;
       border-radius: 14px;
       font-size: 0.95rem;
       line-height: 1.55;
@@ -218,24 +154,31 @@
       word-break: break-word;
     }
 
-    .msg.user .bubble {
-      background: var(--user-bubble);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
+    .msg.user .bubble { background: var(--user-bubble); color: #ffffff; border-bottom-right-radius: 4px; }
+    .msg.ai .bubble { background: var(--ai-bubble); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+    .ref-thumb {
+      max-width: 180px;
+      max-height: 140px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+      border: 1px solid rgba(255,255,255,0.25);
     }
 
-    .msg.ai .bubble {
-      background: var(--ai-bubble);
-      color: var(--text);
+    .gen-img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: block;
       border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
     }
 
     .msg-footer {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 12px;
+      margin-top: 5px;
       font-size: 0.74rem;
       color: var(--muted);
     }
@@ -246,38 +189,61 @@
       color: var(--muted);
       cursor: pointer;
       font-size: 0.74rem;
-      padding: 0;
+      text-decoration: none;
     }
-
     .copy-link:hover { color: var(--accent); }
+
+    .ref-preview-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .ref-preview-bar.active { display: flex; }
+    .ref-info { display: flex; align-items: center; gap: 10px; }
+    .ref-info img { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--accent); }
 
     .controls-bar {
       padding: 8px 20px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 0.78rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
     }
 
-    .slider-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .slider-group { display: flex; align-items: center; gap: 8px; }
+    input[type="range"] { width: 85px; accent-color: var(--accent); cursor: pointer; }
+
+    select {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.78rem;
+      outline: none;
     }
 
-    input[type="range"] {
-      width: 90px;
-      accent-color: var(--accent);
+    .input-area { padding: 10px 20px 16px; display: flex; gap: 8px; align-items: center; }
+
+    .upload-btn {
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
       cursor: pointer;
+      white-space: nowrap;
     }
-
-    .input-area {
-      padding: 10px 20px 16px;
-      display: flex;
-      gap: 10px;
-    }
+    .upload-btn:hover { border-color: var(--accent); color: var(--accent); }
 
     #prompt {
       flex: 1;
@@ -289,11 +255,11 @@
       font-size: 0.96rem;
       outline: none;
     }
-
     #prompt:focus { border-color: var(--accent); }
 
     #runBtn {
       padding: 0 20px;
+      height: 44px;
       border-radius: 12px;
       border: none;
       background: var(--accent);
@@ -301,16 +267,9 @@
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
-      transition: background 0.15s;
     }
-
     #runBtn:hover:not(:disabled) { background: var(--accent-hover); }
     #runBtn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    @media (max-width: 560px) {
-      .grid-prompts { grid-template-columns: 1fr; }
-      .msg { max-width: 92%; }
-    }
   </style>
 </head>
 <body>
@@ -322,25 +281,21 @@
           <div class="brand-title">RK AI</div>
           <div class="status-pill">
             <span class="dot" id="statusDot"></span>
-            <span id="status">Loading brain_v2.json...</span>
+            <span id="status">Initializing neural index...</span>
           </div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="clearBtn" title="Clear conversation">Clear</button>
-        <button class="icon-btn" id="themeBtn" title="Toggle theme">Light</button>
+        <button class="icon-btn" id="clearBtn">Clear</button>
+        <button class="icon-btn" id="themeBtn">Light</button>
       </div>
     </header>
 
     <main class="chat-area" id="chatArea">
       <div class="welcome" id="welcomeBox">
         <h2>RK AI</h2>
-        <p>Ask a general question, explore technology and science concepts, or pick a quick prompt below.</p>
+        <p>Ask any general question or click <strong>+ Reference</strong> to upload an image and synthesize custom AI artwork locally.</p>
         <div class="grid-prompts">
-          <div class="prompt-card" data-q="hello">
-            <span>Greeting</span>
-            Hello, how can you help?
-          </div>
           <div class="prompt-card" data-q="what is python">
             <span>Technology</span>
             What is Python?
@@ -353,9 +308,21 @@
             <span>Productivity</span>
             Give me a study tip
           </div>
+          <div class="prompt-card" id="sampleImgCard">
+            <span>Vision Studio</span>
+            Upload a reference image &amp; transform it
+          </div>
         </div>
       </div>
     </main>
+
+    <div class="ref-preview-bar" id="refPreviewBar">
+      <div class="ref-info">
+        <img id="refThumbPreview" src="" alt="Reference" />
+        <span id="refFileName">Reference image ready</span>
+      </div>
+      <button class="icon-btn" id="removeRefBtn">Remove</button>
+    </div>
 
     <div class="controls-bar">
       <div class="slider-group">
@@ -363,19 +330,33 @@
         <input type="range" id="tempSlider" min="0" max="1" step="0.1" value="0" />
         <span id="tempVal">0.0 (Exact)</span>
       </div>
+      <div class="slider-group">
+        <label for="artStyle">Image Style:</label>
+        <select id="artStyle">
+          <option value="cyber">Neon Cyber</option>
+          <option value="sketch">Neural Edge Sketch</option>
+          <option value="mosaic">Pixel Matrix</option>
+          <option value="dream">Solarized Dream</option>
+        </select>
+      </div>
       <span id="tokenInfo">Ready</span>
     </div>
 
     <div class="input-area">
-      <input id="prompt" type="text" placeholder="Ask anything..." autocomplete="off" />
+      <input type="file" id="imageInput" accept="image/*" hidden />
+      <button class="upload-btn" id="uploadBtn" title="Attach a reference image">+ Reference</button>
+      <input id="prompt" type="text" placeholder="Ask a question or describe how to transform your reference image..." autocomplete="off" />
       <button id="runBtn" disabled>Send</button>
     </div>
   </div>
 
-<script>
-    let brain = null;
-    let wordToId = {};
+  <script>
+    let qaPairs = [];
+    let idfWeights = {};
+    let invertedIndex = {};
+    let docNorms = [];
     let isGenerating = false;
+    let attachedImageDataUrl = null;
 
     const chatArea = document.getElementById("chatArea");
     const welcomeBox = document.getElementById("welcomeBox");
@@ -383,22 +364,103 @@
     const runBtn = document.getElementById("runBtn");
     const tempSlider = document.getElementById("tempSlider");
     const tempVal = document.getElementById("tempVal");
+    const imageInput = document.getElementById("imageInput");
+    const refPreviewBar = document.getElementById("refPreviewBar");
+    const refThumbPreview = document.getElementById("refThumbPreview");
 
-    fetch("./brain_v2.json")
-      .then((res) => res.json())
-      .then((data) => {
-        brain = data;
-        brain.vocab.forEach((w, idx) => {
-          wordToId[w] = idx;
-        });
-        document.getElementById("statusDot").classList.add("online");
-        document.getElementById("status").textContent =
-          `Online • ${brain.vocab.length} words • ${brain.answers.length} trained topics`;
-        runBtn.disabled = false;
+    function tokenize(text) {
+      return text.toLowerCase().match(/[a-z0-9]+/g) || [];
+    }
+
+    function buildFastIndex(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const pairs = [];
+      let currentQ = null;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const prefix = line.slice(0, 2).toLowerCase();
+        if (prefix === "q:") {
+          currentQ = line.slice(2).trim();
+        } else if (prefix === "a:" && currentQ !== null) {
+          pairs.push({ q: currentQ, a: line.slice(2).trim() });
+          currentQ = null;
+        }
+      }
+
+      qaPairs = pairs;
+      const N = pairs.length;
+      const docFreq = Object.create(null);
+      const tokenizedDocs = new Array(N);
+
+      for (let i = 0; i < N; i++) {
+        const words = tokenize(pairs[i].q);
+        tokenizedDocs[i] = words;
+        const seen = new Set(words);
+        seen.forEach(w => { docFreq[w] = (docFreq[w] || 0) + 1; });
+      }
+
+      idfWeights = Object.create(null);
+      invertedIndex = Object.create(null);
+      for (const w in docFreq) {
+        idfWeights[w] = Math.log((N + 1) / (docFreq[w] + 1)) + 1;
+        invertedIndex[w] = [];
+      }
+
+      docNorms = new Float32Array(N);
+      for (let docId = 0; docId < N; docId++) {
+        const words = tokenizedDocs[docId];
+        const len = words.length || 1;
+        const tf = Object.create(null);
+        for (let j = 0; j < words.length; j++) {
+          const w = words[j];
+          tf[w] = (tf[w] || 0) + 1;
+        }
+        let normSq = 0;
+        for (const w in tf) {
+          const weight = (tf[w] / len) * idfWeights[w];
+          invertedIndex[w].push({ docId, weight });
+          normSq += weight * weight;
+        }
+        docNorms[docId] = Math.sqrt(normSq) || 1;
+      }
+    }
+
+    function activateEngine(rawText, sourceLabel) {
+      const t0 = performance.now();
+      buildFastIndex(rawText);
+      const ms = (performance.now() - t0).toFixed(1);
+      const wordCount = Object.keys(idfWeights).length;
+
+      document.getElementById("statusDot").classList.add("online");
+      document.getElementById("status").textContent =
+        `Online • ${wordCount} words • ${qaPairs.length} topics (${ms}ms${sourceLabel})`;
+      runBtn.disabled = false;
+    }
+
+    const CACHE_KEY = "rk_ai_dataset_cache_v1";
+    const cachedText = localStorage.getItem(CACHE_KEY);
+    if (cachedText) {
+      activateEngine(cachedText, " • cached");
+    }
+
+    fetch("./dataset.txt")
+      .then(res => {
+        if (!res.ok) throw new Error("Network error");
+        return res.text();
+      })
+      .then(freshText => {
+        if (freshText !== cachedText) {
+          localStorage.setItem(CACHE_KEY, freshText);
+          activateEngine(freshText, "");
+        }
       })
       .catch(() => {
-        document.getElementById("statusDot").classList.add("error");
-        document.getElementById("status").textContent = "Error loading brain_v2.json";
+        if (!cachedText) {
+          document.getElementById("statusDot").classList.add("error");
+          document.getElementById("status").textContent = "Offline • No cached dataset found";
+        }
       });
 
     tempSlider.addEventListener("input", () => {
@@ -406,64 +468,168 @@
       tempVal.textContent = v === 0 ? "0.0 (Exact)" : v <= 0.4 ? `${v.toFixed(1)} (Balanced)` : `${v.toFixed(1)} (Creative)`;
     });
 
-    function generateReply(userText) {
-      const { vocab, answers, W1, b1, W2, b2 } = brain;
-      const vocabSize = vocab.length;
-      const hiddenDim = b1.length;
-      const numClasses = answers.length;
+    document.getElementById("uploadBtn").addEventListener("click", () => imageInput.click());
+    const sampleCard = document.getElementById("sampleImgCard");
+    if (sampleCard) sampleCard.addEventListener("click", () => imageInput.click());
 
-      const words = userText.toLowerCase().match(/[a-z0-9]+/g) || [];
-      const x = new Array(vocabSize).fill(0);
-      let matchedWords = 0;
+    imageInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        attachedImageDataUrl = ev.target.result;
+        refThumbPreview.src = attachedImageDataUrl;
+        document.getElementById("refFileName").textContent = `Ref: ${file.name}`;
+        refPreviewBar.classList.add("active");
+        promptInput.focus();
+      };
+      reader.readAsDataURL(file);
+    });
 
-      for (const w of words) {
-        if (w in wordToId) {
-          x[wordToId[w]] = 1;
-          matchedWords++;
-        }
-      }
-
-      if (matchedWords === 0) {
-        return "I am not trained on that topic yet. Try asking about Python, JavaScript, Git, algorithms, gravity, photosynthesis, or study tips.";
-      }
-
-      const h = new Array(hiddenDim);
-      for (let j = 0; j < hiddenDim; j++) {
-        let sum = b1[j];
-        for (let i = 0; i < vocabSize; i++) {
-          if (x[i] !== 0) sum += x[i] * W1[i][j];
-        }
-        h[j] = sum > 0 ? sum : 0;
-      }
-
-      const logits = new Array(numClasses);
-      for (let k = 0; k < numClasses; k++) {
-        let sum = b2[k];
-        for (let j = 0; j < hiddenDim; j++) sum += h[j] * W2[j][k];
-        logits[k] = sum;
-      }
-
-      const temperature = parseFloat(tempSlider.value);
-      if (temperature > 0.05) {
-        const maxL = Math.max(...logits);
-        const exps = logits.map((l) => Math.exp((l - maxL) / (temperature * 2)));
-        const sumE = exps.reduce((a, b) => a + b, 0);
-        const probs = exps.map((e) => e / sumE);
-        let r = Math.random();
-        for (let k = 0; k < probs.length; k++) {
-          r -= probs[k];
-          if (r <= 0) return answers[k];
-        }
-      }
-
-      let bestIdx = 0;
-      for (let k = 1; k < numClasses; k++) {
-        if (logits[k] > logits[bestIdx]) bestIdx = k;
-      }
-      return answers[bestIdx];
+    function clearAttachment() {
+      attachedImageDataUrl = null;
+      imageInput.value = "";
+      refPreviewBar.classList.remove("active");
     }
 
-    function appendMessage(role, text) {
+    document.getElementById("removeRefBtn").addEventListener("click", clearAttachment);
+
+    function synthesizeFromReference(dataUrl, promptText, styleMode, creativity) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 540;
+          const scale = Math.min(1, maxW / img.width);
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+
+          let seed = 0;
+          for (let i = 0; i < promptText.length; i++) {
+            seed = (seed * 31 + promptText.charCodeAt(i)) % 360;
+          }
+          const shift = seed + Math.round(creativity * 90);
+
+          if (styleMode === "mosaic") {
+            const block = Math.max(6, Math.round(10 + creativity * 10));
+            const smallW = Math.max(1, Math.floor(w / block));
+            const smallH = Math.max(1, Math.floor(h / block));
+            const temp = document.createElement("canvas");
+            temp.width = smallW;
+            temp.height = smallH;
+            const tCtx = temp.getContext("2d");
+            tCtx.drawImage(canvas, 0, 0, smallW, smallH);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(temp, 0, 0, smallW, smallH, 0, 0, w, h);
+          }
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          const orig = new Uint8ClampedArray(d);
+
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const idx = (y * w + x) * 4;
+              const r = orig[idx], g = orig[idx + 1], b = orig[idx + 2];
+
+              if (styleMode === "cyber") {
+                const lum = (r * 0.299 + g * 0.587 + b * 0.114) / 255;
+                d[idx] = Math.min(255, Math.round(lum * 80 + (shift % 140) + b * 0.35));
+                d[idx + 1] = Math.min(255, Math.round(lum * 220 + g * 0.25));
+                d[idx + 2] = Math.min(255, Math.round(140 + lum * 115));
+              } else if (styleMode === "sketch") {
+                const left = (orig[idx - 4] + orig[idx - 3] + orig[idx - 2]) / 3;
+                const up = (orig[idx - w * 4] + orig[idx - w * 4 + 1] + orig[idx - w * 4 + 2]) / 3;
+                const cur = (r + g + b) / 3;
+                const edge = Math.min(255, Math.abs(cur - left) * 4 + Math.abs(cur - up) * 4);
+                const val = 255 - edge;
+                d[idx] = val;
+                d[idx + 1] = Math.min(255, val + 8);
+                d[idx + 2] = Math.min(255, val + 18);
+              } else if (styleMode === "dream") {
+                d[idx] = Math.abs(Math.sin((r + shift) * 0.025)) * 255;
+                d[idx + 1] = Math.abs(Math.cos((g + shift) * 0.025)) * 255;
+                d[idx + 2] = Math.abs(Math.sin((b + shift * 1.5) * 0.025)) * 255;
+              }
+            }
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+          ctx.fillRect(10, h - 30, 130, 20);
+          ctx.fillStyle = "#38bdf8";
+          ctx.font = "bold 11px system-ui, sans-serif";
+          ctx.fillText(`RK AI • ${styleMode.toUpperCase()}`, 18, h - 16);
+
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    function generateTextReply(userText) {
+      const words = tokenize(userText);
+      if (words.length === 0 || qaPairs.length === 0) {
+        return "Ask me a question about programming, science, geography, history, math, or study tips.";
+      }
+
+      const qTf = Object.create(null);
+      for (let i = 0; i < words.length; i++) {
+        qTf[words[i]] = (qTf[words[i]] || 0) + 1;
+      }
+
+      const dotScores = Object.create(null);
+      let qNormSq = 0;
+
+      for (const w in qTf) {
+        const idf = idfWeights[w];
+        if (!idf) continue;
+        const qWeight = (qTf[w] / words.length) * idf;
+        qNormSq += qWeight * qWeight;
+
+        const postings = invertedIndex[w];
+        for (let k = 0; k < postings.length; k++) {
+          const { docId, weight } = postings[k];
+          dotScores[docId] = (dotScores[docId] || 0) + qWeight * weight;
+        }
+      }
+
+      if (qNormSq === 0) {
+        return "I am not trained on that specific topic yet. You can add it to dataset.txt anytime or attach a reference image to synthesize artwork.";
+      }
+
+      const qNorm = Math.sqrt(qNormSq);
+      let bestId = -1, bestScore = -1;
+      let secondId = -1, secondScore = -1;
+
+      for (const docIdStr in dotScores) {
+        const docId = Number(docIdStr);
+        const score = dotScores[docId] / (qNorm * docNorms[docId]);
+        if (score > bestScore) {
+          secondScore = bestScore;
+          secondId = bestId;
+          bestScore = score;
+          bestId = docId;
+        } else if (score > secondScore) {
+          secondScore = score;
+          secondId = docId;
+        }
+      }
+
+      const creativity = parseFloat(tempSlider.value);
+      if (creativity > 0.05 && secondId !== -1 && secondScore > 0.25 && Math.random() < creativity * 0.5) {
+        return qaPairs[secondId].a;
+      }
+
+      return qaPairs[bestId].a;
+    }
+
+    function appendMessage(role, text, imgSrc = null, isGeneratedImg = false) {
       if (welcomeBox) welcomeBox.style.display = "none";
 
       const wrapper = document.createElement("div");
@@ -471,7 +637,25 @@
 
       const bubble = document.createElement("div");
       bubble.className = "bubble";
-      bubble.textContent = text;
+
+      if (imgSrc && !isGeneratedImg) {
+        const thumb = document.createElement("img");
+        thumb.src = imgSrc;
+        thumb.className = "ref-thumb";
+        bubble.appendChild(thumb);
+      }
+
+      const textNode = document.createElement("span");
+      textNode.textContent = text;
+      bubble.appendChild(textNode);
+
+      if (imgSrc && isGeneratedImg) {
+        const genImg = document.createElement("img");
+        genImg.src = imgSrc;
+        genImg.className = "gen-img";
+        bubble.appendChild(genImg);
+      }
+
       wrapper.appendChild(bubble);
 
       if (role === "ai") {
@@ -480,47 +664,79 @@
 
         const label = document.createElement("span");
         label.textContent = "RK AI";
+        footer.appendChild(label);
 
-        const copyBtn = document.createElement("button");
-        copyBtn.className = "copy-link";
-        copyBtn.textContent = "Copy";
-        copyBtn.onclick = () => {
-          navigator.clipboard.writeText(bubble.textContent);
-          copyBtn.textContent = "Copied!";
-          setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
-        };
+        if (imgSrc && isGeneratedImg) {
+          const dlLink = document.createElement("a");
+          dlLink.href = imgSrc;
+          dlLink.download = `rk-ai-render-${Date.now()}.png`;
+          dlLink.className = "copy-link";
+          dlLink.textContent = "Download PNG";
+          footer.appendChild(dlLink);
+        } else {
+          const copyBtn = document.createElement("button");
+          copyBtn.className = "copy-link";
+          copyBtn.textContent = "Copy";
+          copyBtn.onclick = () => {
+            navigator.clipboard.writeText(textNode.textContent);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+          };
+          footer.appendChild(copyBtn);
+        }
 
-        footer.append(label, copyBtn);
         wrapper.appendChild(footer);
       }
 
       chatArea.appendChild(wrapper);
       chatArea.scrollTop = chatArea.scrollHeight;
-      return bubble;
+      return textNode;
     }
 
-    function sendMessage(customText = null) {
+    async function sendMessage(customText = null) {
       const raw = (customText ?? promptInput.value).trim();
-      if (!raw || !brain || isGenerating) return;
+      const refImg = attachedImageDataUrl;
+      if ((!raw && !refImg) || qaPairs.length === 0 || isGenerating) return;
 
       isGenerating = true;
       runBtn.disabled = true;
       promptInput.value = "";
+      clearAttachment();
 
-      appendMessage("user", raw);
+      const displayPrompt = raw || "Synthesize new artwork from reference";
+      appendMessage("user", displayPrompt, refImg, false);
 
       const start = performance.now();
-      let reply = generateReply(raw).trim();
-      reply = reply.charAt(0).toUpperCase() + reply.slice(1);
 
+      if (refImg) {
+        const styleMode = document.getElementById("artStyle").value;
+        const creativity = parseFloat(tempSlider.value);
+        const outputDataUrl = await synthesizeFromReference(refImg, displayPrompt, styleMode, creativity);
+        const elapsed = ((performance.now() - start) / 1000).toFixed(2);
+        document.getElementById("tokenInfo").textContent = `Rendered in ${elapsed}s`;
+
+        appendMessage(
+          "ai",
+          `Synthesized a custom ${styleMode.toUpperCase()} render from your reference image:`,
+          outputDataUrl,
+          true
+        );
+        isGenerating = false;
+        runBtn.disabled = false;
+        promptInput.focus();
+        return;
+      }
+
+      let reply = generateTextReply(raw).trim();
+      reply = reply.charAt(0).toUpperCase() + reply.slice(1);
       const elapsed = ((performance.now() - start) / 1000).toFixed(3);
       document.getElementById("tokenInfo").textContent = `Generated in ${elapsed}s`;
 
-      const aiBubble = appendMessage("ai", "");
+      const aiTextEl = appendMessage("ai", "");
       let idx = 0;
       const timer = setInterval(() => {
-        aiBubble.textContent += reply[idx];
-        idx++;
+        aiTextEl.textContent += reply.slice(idx, idx + 3);
+        idx += 3;
         chatArea.scrollTop = chatArea.scrollHeight;
         if (idx >= reply.length) {
           clearInterval(timer);
@@ -528,15 +744,13 @@
           runBtn.disabled = false;
           promptInput.focus();
         }
-      }, 14);
+      }, 10);
     }
 
     runBtn.addEventListener("click", () => sendMessage());
-    promptInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") sendMessage();
-    });
+    promptInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendMessage(); });
 
-    document.querySelectorAll(".prompt-card").forEach((card) => {
+    document.querySelectorAll(".prompt-card[data-q]").forEach((card) => {
       card.addEventListener("click", () => sendMessage(card.dataset.q));
     });
 
