@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK AI</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-text: #0f172a;
+      --user-bubble: #1d4ed8;
+      --ai-bubble: #1e293b;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-text: #ffffff;
+      --user-bubble: #0284c7;
+      --ai-bubble: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .dot.online { background: #22c55e; }
+    .dot.error { background: #ef4444; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); }
+
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .welcome {
+      margin: auto;
+      text-align: center;
+      max-width: 460px;
+      padding: 20px;
+    }
+
+    .welcome h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .welcome p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .grid-prompts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      text-align: left;
+    }
+
+    .prompt-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
+
+    .prompt-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .prompt-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user .bubble {
+      background: var(--user-bubble);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.ai .bubble {
+      background: var(--ai-bubble);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .copy-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.74rem;
+      padding: 0;
+    }
+
+    .copy-link:hover { color: var(--accent); }
+
+    .controls-bar {
+      padding: 8px 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      width: 90px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .input-area {
+      padding: 10px 20px 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    #prompt {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    #prompt:focus { border-color: var(--accent); }
+
+    #runBtn {
+      padding: 0 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #runBtn:hover:not(:disabled) { background: var(--accent-hover); }
+    #runBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    @media (max-width: 560px) {
+      .grid-prompts { grid-template-columns: 1fr; }
+      .msg { max-width: 92%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">RK</div>
+        <div>
+          <div class="brand-title">RK AI</div>
+          <div class="status-pill">
+            <span class="dot" id="statusDot"></span>
+            <span id="status">Loading brain_v2.json...</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="clearBtn" title="Clear conversation">Clear</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme">Light</button>
+      </div>
+    </header>
+
+    <main class="chat-area" id="chatArea">
+      <div class="welcome" id="welcomeBox">
+        <h2>RK AI</h2>
+        <p>Ask a general question, explore technology and science concepts, or pick a quick prompt below.</p>
+        <div class="grid-prompts">
+          <div class="prompt-card" data-q="hello">
+            <span>Greeting</span>
+            Hello, how can you help?
+          </div>
+          <div class="prompt-card" data-q="what is python">
+            <span>Technology</span>
+            What is Python?
+          </div>
+          <div class="prompt-card" data-q="why is the sky blue">
+            <span>Science</span>
+            Why is the sky blue?
+          </div>
+          <div class="prompt-card" data-q="give me a study tip">
+            <span>Productivity</span>
+            Give me a study tip
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="controls-bar">
+      <div class="slider-group">
+        <label for="tempSlider">Creativity:</label>
+        <input type="range" id="tempSlider" min="0" max="1" step="0.1" value="0" />
+        <span id="tempVal">0.0 (Exact)</span>
+      </div>
+      <span id="tokenInfo">Ready</span>
+    </div>
+
+    <div class="input-area">
+      <input id="prompt" type="text" placeholder="Ask anything..." autocomplete="off" />
+      <button id="runBtn" disabled>Send</button>
+    </div>
+  </div>
+
+<script>
+    let brain = null;
+    let wordToId = {};
+    let isGenerating = false;
+
+    const chatArea = document.getElementById("chatArea");
+    const welcomeBox = document.getElementById("welcomeBox");
+    const promptInput = document.getElementById("prompt");
+    const runBtn = document.getElementById("runBtn");
+    const tempSlider = document.getElementById("tempSlider");
+    const tempVal = document.getElementById("tempVal");
+
+    fetch("./brain_v2.json")
+      .then((res) => res.json())
+      .then((data) => {
+        brain = data;
+        brain.vocab.forEach((w, idx) => {
+          wordToId[w] = idx;
+        });
+        document.getElementById("statusDot").classList.add("online");
+        document.getElementById("status").textContent =
+          `Online • ${brain.vocab.length} words • ${brain.answers.length} trained topics`;
+        runBtn.disabled = false;
+      })
+      .catch(() => {
+        document.getElementById("statusDot").classList.add("error");
+        document.getElementById("status").textContent = "Error loading brain_v2.json";
+      });
+
+    tempSlider.addEventListener("input", () => {
+      const v = parseFloat(tempSlider.value);
+      tempVal.textContent = v === 0 ? "0.0 (Exact)" : v <= 0.4 ? `${v.toFixed(1)} (Balanced)` : `${v.toFixed(1)} (Creative)`;
+    });
+
+    function generateReply(userText) {
+      const { vocab, answers, W1, b1, W2, b2 } = brain;
+      const vocabSize = vocab.length;
+      const hiddenDim = b1.length;
+      const numClasses = answers.length;
+
+      const words = userText.toLowerCase().match(/[a-z0-9]+/g) || [];
+      const x = new Array(vocabSize).fill(0);
+      let matchedWords = 0;
+
+      for (const w of words) {
+        if (w in wordToId) {
+          x[wordToId[w]] = 1;
+          matchedWords++;
+        }
+      }
+
+      if (matchedWords === 0) {
+        return "I am not trained on that topic yet. Try asking about Python, JavaScript, Git, algorithms, gravity, photosynthesis, or study tips.";
+      }
+
+      const h = new Array(hiddenDim);
+      for (let j = 0; j < hiddenDim; j++) {
+        let sum = b1[j];
+        for (let i = 0; i < vocabSize; i++) {
+          if (x[i] !== 0) sum += x[i] * W1[i][j];
+        }
+        h[j] = sum > 0 ? sum : 0;
+      }
+
+      const logits = new Array(numClasses);
+      for (let k = 0; k < numClasses; k++) {
+        let sum = b2[k];
+        for (let j = 0; j < hiddenDim; j++) sum += h[j] * W2[j][k];
+        logits[k] = sum;
+      }
+
+      const temperature = parseFloat(tempSlider.value);
+      if (temperature > 0.05) {
+        const maxL = Math.max(...logits);
+        const exps = logits.map((l) => Math.exp((l - maxL) / (temperature * 2)));
+        const sumE = exps.reduce((a, b) => a + b, 0);
+        const probs = exps.map((e) => e / sumE);
+        let r = Math.random();
+        for (let k = 0; k < probs.length; k++) {
+          r -= probs[k];
+          if (r <= 0) return answers[k];
+        }
+      }
+
+      let bestIdx = 0;
+      for (let k = 1; k < numClasses; k++) {
+        if (logits[k] > logits[bestIdx]) bestIdx = k;
+      }
+      return answers[bestIdx];
+    }
+
+    function appendMessage(role, text) {
+      if (welcomeBox) welcomeBox.style.display = "none";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = `msg ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+
+      if (role === "ai") {
+        const footer = document.createElement("div");
+        footer.className = "msg-footer";
+
+        const label = document.createElement("span");
+        label.textContent = "RK AI";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "copy-link";
+        copyBtn.textContent = "Copy";
+        copyBtn.onclick = () => {
+          navigator.clipboard.writeText(bubble.textContent);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy"), 1500);
+        };
+
+        footer.append(label, copyBtn);
+        wrapper.appendChild(footer);
+      }
+
+      chatArea.appendChild(wrapper);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return bubble;
+    }
+
+    function sendMessage(customText = null) {
+      const raw = (customText ?? promptInput.value).trim();
+      if (!raw || !brain || isGenerating) return;
+
+      isGenerating = true;
+      runBtn.disabled = true;
+      promptInput.value = "";
+
+      appendMessage("user", raw);
+
+      const start = performance.now();
+      let reply = generateReply(raw).trim();
+      reply = reply.charAt(0).toUpperCase() + reply.slice(1);
+
+      const elapsed = ((performance.now() - start) / 1000).toFixed(3);
+      document.getElementById("tokenInfo").textContent = `Generated in ${elapsed}s`;
+
+      const aiBubble = appendMessage("ai", "");
+      let idx = 0;
+      const timer = setInterval(() => {
+        aiBubble.textContent += reply[idx];
+        idx++;
+        chatArea.scrollTop = chatArea.scrollHeight;
+        if (idx >= reply.length) {
+          clearInterval(timer);
+          isGenerating = false;
+          runBtn.disabled = false;
+          promptInput.focus();
+        }
+      }, 14);
+    }
+
+    runBtn.addEventListener("click", () => sendMessage());
+    promptInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendMessage();
+    });
+
+    document.querySelectorAll(".prompt-card").forEach((card) => {
+      card.addEventListener("click", () => sendMessage(card.dataset.q));
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      chatArea.querySelectorAll(".msg").forEach((m) => m.remove());
+      if (welcomeBox) welcomeBox.style.display = "block";
+      document.getElementById("tokenInfo").textContent = "Ready";
+    });
+
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      themeBtn.textContent = document.body.classList.contains("light") ? "Dark" : "Light";
+    });
+  </script>
+</body>
+</html>
