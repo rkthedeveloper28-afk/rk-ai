@@ -428,10 +428,20 @@
     const refThumbPreview = document.getElementById("refThumbPreview");
 
     // Collapses repeated characters (e.g., hiiii -> hi, hellooo -> helo)
-    function tokenize(text) {
-      const cleaned = text.toLowerCase().replace(/([a-z])\1+/g, "$1");
-      return cleaned.match(/[a-z0-9]+/g) || [];
-    }
+   const STOP_WORDS = new Set([
+  "what", "is", "are", "the", "a", "an", "in", "of", "to", "for",
+  "and", "or", "how", "why", "who", "where", "when", "which",
+  "explain", "define", "tell", "me", "about", "give", "please",
+  "can", "you", "do", "does", "did", "i", "my", "on", "with"
+]);
+
+function tokenize(text, removeStop = false) {
+  const cleaned = text.toLowerCase().replace(/([a-z])\1+/g, "$1");
+  const rawTokens = cleaned.match(/[a-z0-9]+/g) || [];
+  return rawTokens
+    .map(w => (w.length > 4 && w.endsWith("s") && !w.endsWith("ss")) ? w.slice(0, -1) : w)
+    .filter(w => !removeStop || !STOP_WORDS.has(w));
+}
 
     function buildFastIndex(rawText) {
       const lines = rawText.split(/\r?\n/);
@@ -456,7 +466,8 @@
       const tokenizedDocs = new Array(N);
 
       for (let i = 0; i < N; i++) {
-        const words = tokenize(pairs[i].q);
+       let words = tokenize(pairs[i].q, true);
+if (words.length === 0) words = tokenize(pairs[i].q, false);
         tokenizedDocs[i] = words;
         const seen = new Set(words);
         seen.forEach(w => { docFreq[w] = (docFreq[w] || 0) + 1; });
@@ -728,7 +739,8 @@
         if (pdfMatch) return pdfMatch;
       }
 
-      const words = tokenize(userText);
+      let words = tokenize(userText, true);
+if (words.length === 0) words = tokenize(userText, false);
       if (words.length === 0 || qaPairs.length === 0) {
         return "Ask me a question about programming, science, geography, history, math, or upload a PDF to search your notes.";
       }
