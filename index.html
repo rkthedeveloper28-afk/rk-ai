@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RK AI</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="apple-touch-icon" href="./logo.jpg" />
+  <!-- Client-side PDF.js for 100% local PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -17,6 +21,7 @@
       --accent-text: #0f172a;
       --user-bubble: #1d4ed8;
       --ai-bubble: #1e293b;
+      --pdf-badge: #10b981;
     }
 
     body.light {
@@ -31,6 +36,7 @@
       --accent-text: #ffffff;
       --user-bubble: #0284c7;
       --ai-bubble: #f8fafc;
+      --pdf-badge: #059669;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -68,15 +74,22 @@
     .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #38bdf8, #2563eb);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-title { font-size: 1.15rem; font-weight: 700; }
@@ -116,7 +129,18 @@
       gap: 16px;
     }
 
-    .welcome { margin: auto; text-align: center; max-width: 480px; padding: 20px; }
+    .welcome { margin: auto; text-align: center; max-width: 500px; padding: 20px; }
+
+    .welcome-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid var(--accent);
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
     .welcome h2 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
     .welcome p { font-size: 0.92rem; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
 
@@ -193,7 +217,7 @@
     }
     .copy-link:hover { color: var(--accent); }
 
-    .ref-preview-bar {
+    .attachment-bar {
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -202,9 +226,18 @@
       border-top: 1px solid var(--border);
       font-size: 0.82rem;
     }
-    .ref-preview-bar.active { display: flex; }
+    .attachment-bar.active { display: flex; }
     .ref-info { display: flex; align-items: center; gap: 10px; }
     .ref-info img { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--accent); }
+
+    .pdf-pill {
+      background: var(--pdf-badge);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
 
     .controls-bar {
       padding: 8px 20px 0;
@@ -234,12 +267,12 @@
     .input-area { padding: 10px 20px 16px; display: flex; gap: 8px; align-items: center; }
 
     .upload-btn {
-      padding: 11px 13px;
+      padding: 11px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -276,7 +309,9 @@
   <div class="app">
     <header>
       <div class="brand">
-        <div class="logo">RK</div>
+        <div class="logo">
+          <img src="./logo.jpg" alt="RK AI Symbol" />
+        </div>
         <div>
           <div class="brand-title">RK AI</div>
           <div class="status-pill">
@@ -293,8 +328,9 @@
 
     <main class="chat-area" id="chatArea">
       <div class="welcome" id="welcomeBox">
+        <img src="./logo.jpg" alt="RK Symbol" class="welcome-logo" />
         <h2>RK AI</h2>
-        <p>Ask any general question or click <strong>+ Reference</strong> to upload an image and synthesize custom AI artwork locally.</p>
+        <p>Ask general questions, upload a <strong>+ PDF</strong> to ask questions from your notes, or click <strong>+ Image</strong> to synthesize custom artwork locally.</p>
         <div class="grid-prompts">
           <div class="prompt-card" data-q="what is python">
             <span>Technology</span>
@@ -304,9 +340,9 @@
             <span>Science</span>
             Why is the sky blue?
           </div>
-          <div class="prompt-card" data-q="give me a study tip">
-            <span>Productivity</span>
-            Give me a study tip
+          <div class="prompt-card" id="samplePdfCard">
+            <span>PDF Reader</span>
+            Upload a PDF &amp; ask questions from it
           </div>
           <div class="prompt-card" id="sampleImgCard">
             <span>Vision Studio</span>
@@ -316,7 +352,17 @@
       </div>
     </main>
 
-    <div class="ref-preview-bar" id="refPreviewBar">
+    <!-- Active PDF Knowledge Bar -->
+    <div class="attachment-bar" id="pdfStatusBar">
+      <div class="ref-info">
+        <span class="pdf-pill">PDF ACTIVE</span>
+        <span id="pdfFileName">Document loaded</span>
+      </div>
+      <button class="icon-btn" id="removePdfBtn">Unload PDF</button>
+    </div>
+
+    <!-- Active Reference Image Bar -->
+    <div class="attachment-bar" id="refPreviewBar">
       <div class="ref-info">
         <img id="refThumbPreview" src="" alt="Reference" />
         <span id="refFileName">Reference image ready</span>
@@ -343,18 +389,29 @@
     </div>
 
     <div class="input-area">
+      <input type="file" id="pdfInput" accept="application/pdf" hidden />
       <input type="file" id="imageInput" accept="image/*" hidden />
-      <button class="upload-btn" id="uploadBtn" title="Attach a reference image">+ Reference</button>
-      <input id="prompt" type="text" placeholder="Ask a question or describe how to transform your reference image..." autocomplete="off" />
+      <button class="upload-btn" id="pdfBtn" title="Upload a PDF to ask questions from it">+ PDF</button>
+      <button class="upload-btn" id="uploadBtn" title="Attach a reference image">+ Image</button>
+      <input id="prompt" type="text" placeholder="Ask RK AI or ask a question about your uploaded PDF..." autocomplete="off" />
       <button id="runBtn" disabled>Send</button>
     </div>
   </div>
 
   <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     let qaPairs = [];
     let idfWeights = {};
     let invertedIndex = {};
     let docNorms = [];
+
+    let pdfChunks = [];
+    let activePdfName = "";
+
     let isGenerating = false;
     let attachedImageDataUrl = null;
 
@@ -365,9 +422,12 @@
     const tempSlider = document.getElementById("tempSlider");
     const tempVal = document.getElementById("tempVal");
     const imageInput = document.getElementById("imageInput");
+    const pdfInput = document.getElementById("pdfInput");
     const refPreviewBar = document.getElementById("refPreviewBar");
+    const pdfStatusBar = document.getElementById("pdfStatusBar");
     const refThumbPreview = document.getElementById("refThumbPreview");
 
+    // Collapses repeated characters (e.g., hiiii -> hi, hellooo -> helo)
     function tokenize(text) {
       const cleaned = text.toLowerCase().replace(/([a-z])\1+/g, "$1");
       return cleaned.match(/[a-z0-9]+/g) || [];
@@ -469,6 +529,95 @@
       tempVal.textContent = v === 0 ? "0.0 (Exact)" : v <= 0.4 ? `${v.toFixed(1)} (Balanced)` : `${v.toFixed(1)} (Creative)`;
     });
 
+    // PDF Upload & Local Chunk Indexing
+    document.getElementById("pdfBtn").addEventListener("click", () => pdfInput.click());
+    const samplePdfCard = document.getElementById("samplePdfCard");
+    if (samplePdfCard) samplePdfCard.addEventListener("click", () => pdfInput.click());
+
+    pdfInput.addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!window.pdfjsLib) {
+        alert("PDF reader module is still loading. Please try again in a moment.");
+        return;
+      }
+
+      document.getElementById("tokenInfo").textContent = "Reading PDF...";
+      try {
+        const buffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        const extracted = [];
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const content = await page.getTextContent();
+          const pageText = content.items.map(item => item.str).join(" ").replace(/\s+/g, " ").trim();
+          if (!pageText) continue;
+
+          const sentences = pageText.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [pageText];
+          let currentChunk = "";
+          for (const s of sentences) {
+            if ((currentChunk + " " + s).length > 480 && currentChunk.length > 0) {
+              extracted.push({ page: pageNum, text: currentChunk.trim(), tokens: new Set(tokenize(currentChunk)) });
+              currentChunk = s;
+            } else {
+              currentChunk += " " + s;
+            }
+          }
+          if (currentChunk.trim()) {
+            extracted.push({ page: pageNum, text: currentChunk.trim(), tokens: new Set(tokenize(currentChunk)) });
+          }
+        }
+
+        pdfChunks = extracted;
+        activePdfName = file.name;
+        document.getElementById("pdfFileName").textContent =
+          `${file.name} (${pdf.numPages} pages • ${extracted.length} searchable sections)`;
+        pdfStatusBar.classList.add("active");
+        document.getElementById("tokenInfo").textContent = "PDF Ready";
+        promptInput.placeholder = `Ask any question about ${file.name}...`;
+        promptInput.focus();
+      } catch (err) {
+        document.getElementById("tokenInfo").textContent = "PDF read failed";
+        alert("Could not extract text from this PDF (it may be a scanned image-only PDF).");
+      }
+    });
+
+    document.getElementById("removePdfBtn").addEventListener("click", () => {
+      pdfChunks = [];
+      activePdfName = "";
+      pdfInput.value = "";
+      pdfStatusBar.classList.remove("active");
+      promptInput.placeholder = "Ask RK AI or ask a question about your uploaded PDF...";
+    });
+
+    function answerFromPdf(question) {
+      const stopWords = new Set(["what", "is", "the", "a", "an", "in", "of", "to", "for", "and", "or", "how", "why", "explain", "define", "give", "me", "about", "from", "pdf"]);
+      const qTokens = tokenize(question).filter(w => !stopWords.has(w));
+      if (qTokens.length === 0) return null;
+
+      let bestChunk = null;
+      let bestScore = 0;
+
+      for (const chunk of pdfChunks) {
+        let matches = 0;
+        for (const w of qTokens) {
+          if (chunk.tokens.has(w)) matches++;
+        }
+        const score = matches / qTokens.length;
+        if (score > bestScore) {
+          bestScore = score;
+          bestChunk = chunk;
+        }
+      }
+
+      if (bestChunk && bestScore >= 0.34) {
+        return `From "${activePdfName}" (Page ${bestChunk.page}):\n\n${bestChunk.text}`;
+      }
+      return null;
+    }
+
+    // Reference Image Upload & Synthesis
     document.getElementById("uploadBtn").addEventListener("click", () => imageInput.click());
     const sampleCard = document.getElementById("sampleImgCard");
     if (sampleCard) sampleCard.addEventListener("click", () => imageInput.click());
@@ -574,9 +723,14 @@
     }
 
     function generateTextReply(userText) {
+      if (pdfChunks.length > 0) {
+        const pdfMatch = answerFromPdf(userText);
+        if (pdfMatch) return pdfMatch;
+      }
+
       const words = tokenize(userText);
       if (words.length === 0 || qaPairs.length === 0) {
-        return "Ask me a question about programming, science, geography, history, math, or study tips.";
+        return "Ask me a question about programming, science, geography, history, math, or upload a PDF to search your notes.";
       }
 
       const qTf = Object.create(null);
@@ -601,7 +755,9 @@
       }
 
       if (qNormSq === 0) {
-        return "I am not trained on that specific topic yet. You can add it to dataset.txt anytime or attach a reference image to synthesize artwork.";
+        return pdfChunks.length > 0
+          ? `I could not find a matching answer in "${activePdfName}" or my general dataset. Try using exact keywords from the PDF.`
+          : "I am not trained on that specific topic yet. You can add it to dataset.txt anytime or upload a PDF with + PDF.";
       }
 
       const qNorm = Math.sqrt(qNormSq);
