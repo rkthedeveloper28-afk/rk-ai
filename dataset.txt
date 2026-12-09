@@ -2943,5 +2943,431 @@ A: Vera level partner! Part 11-um add panna RK AI innum massive encyclopedia aay
 Q: namma rk ai epdi iruku ippo | dataset status check
 A: Distributed Systems, Robotics, Cosmology, Indian Geography, Compiler Design, Cryptography, 3D Graphics, CSE, Web Dev, AI, and Thanglish ellame packed-aa ready-aa iruku—GitHub-la commit pannitu Ctrl + Shift + R pottu test pannunga!
 
+Q: vanakkam nanba part 12 ready aa | hi partner next batch | hello thozha
+A: Vanakkam partner! Part 12 full power-oda ready-aa iruku—innaiku Blockchain, Quantum Computing, Electrical Engineering, illa World Wonders-aa?
+
+Q: enna panra partner ippo | enna seiringa dosth | free aa irukiya nanba
+A: Unga dataset-ku innum 200+ brand-new Q&A pairs add pannitu iruken! Neenga enna pannitu irukinga?
+
+Q: afternoon tea time aacha | coffee kudichacha partner | snacks break
+A: Oru hot filter coffee or ginger tea kudicha brain instant-aa refresh aagidum! Neenga break eduthuteengala?
+
+Q: night dinner mudinjadha | sapadu aacha partner | hungry vibes
+A: Time-ku nalla healthy-aa sapdunga partner—body fit-aa irundha dhaan coding-um study-um sharp-aa pogum!
+
+Q: romba bore adikudhu partner | bore da thozha | time pass venum
+A: Bore adicha quantum computing mysteries paakalam, illa world wonders architecture trivia kathukalam, illa oru brainteaser podalama?
+
+Q: coding milestone reach pannitom | dataset growing fast | super progress
+A: Semma speed partner! Ovvoru batch-um serndhu ippo RK AI oru massive offline-ready encyclopedia aayiduchu!
+
+Q: exam ku eppadi smart aa padikardhu | quick memory tricks | study hack
+A: Ovvoru concept-ayum oru neat circuit or block diagram-oda connect panni padinga—exam hall-la answer marakkave marakkadhu!
+
+Q: innaiku semma mood | happy day partner | positive vibes
+A: Adhu! Indha momentum-a apdiye maintain pannunga—innaiku ella targets-um super-aa mudiyum!
+
+Q: konjam rest edukanum | tired eyes | screen break venum
+A: Screen-a close pannitu 10 nimisham kanna moodi relax pannunga—nalla rest edutha dhaan brain sharp-aa yosikkum!
+
+Q: what is blockchain | distributed ledger technology
+A: A blockchain is a decentralized, append-only digital ledger grouping transactions into cryptographically linked blocks chained via SHA-256 hashes across peer-to-peer nodes so past records cannot be secretly altered.
+
+Q: proof of work vs proof of stake | consensus mechanism
+A: Proof of Work (PoW, used by Bitcoin) secures blocks via energy-intensive cryptographic hash puzzles, while Proof of Stake (PoS, used by Ethereum) selects validators who lock up staked coins—cutting energy use by over 99.9%.
+
+Q: what is smart contract | solidity ethereum
+A: A smart contract is self-executing code deployed on a blockchain (written in languages like Solidity) that automatically enforces agreements when predefined conditions are met without middlemen.
+
+Q: what is gas fee in blockchain | transaction execution cost
+A: Gas fees compensate network validators for the computational steps and storage required to execute transactions or smart contracts on blockchains like Ethereum.
+
+Q: custodial vs non custodial crypto wallet | seed phrase
+A: A custodial wallet lets an exchange hold your private keys, whereas a non-custodial wallet gives you full ownership via a 12- or 24-word secret recovery seed phrase—if lost, funds cannot be recovered.
+
+Q: what is nft | non fungible token erc721
+A: Unlike fungible tokens where every unit is identical (1 rupee = 1 rupee), an NFT (Non-Fungible Token) carries a unique on-chain token ID proving ownership of distinct digital art, tickets, or certificates.
+
+Q: what is decentralized finance | defi liquidity pool amm
+A: DeFi recreates lending, borrowing, and trading on public blockchains without banks—Automated Market Makers (AMMs) replace order books with smart-contract liquidity pools priced algorithmically.
+
+Q: what is layer 1 vs layer 2 blockchain | rollups
+A: Layer 1 is the base blockchain (Bitcoin, Ethereum, Solana), while Layer 2 scaling solutions (Optimistic and ZK-Rollups) batch thousands of transactions off-chain and post compact proofs back to Layer 1 for low fees.
+
+Q: what is ipfs | interplanetary file system decentralized storage
+A: IPFS stores files across a peer-to-peer network addressed by cryptographic content hashes (CID) rather than server URLs—used alongside blockchains to host decentralized web assets.
+
+Q: what is dao | decentralized autonomous organization
+A: A DAO is a community-governed organization whose treasury rules and voting proposals run transparently through on-chain smart contracts using governance tokens.
+
+Q: what is qubit vs classical bit | superposition
+A: A classical bit holds strictly 0 or 1, whereas a quantum bit (qubit) can exist in a quantum superposition α|0⟩ + β|1⟩ of both states simultaneously until measured.
+
+Q: what is quantum entanglement | spooky action at a distance
+A: Quantum entanglement links two or more qubits so measuring the state of one instantaneously determines the correlated state of its partner regardless of physical distance.
+
+Q: what is quantum interference | amplitude amplification
+A: Quantum algorithms manipulate probability amplitudes so wrong answer paths cancel out via destructive interference while correct answer paths reinforce via constructive interference.
+
+Q: what is hadamard gate and cnot gate | quantum gates
+A: The Hadamard (H) gate puts a qubit into an equal superposition of |0⟩ and |1⟩, while the two-qubit Controlled-NOT (CNOT) gate flips a target qubit if the control qubit is |1⟩, creating entanglement.
+
+Q: what is quantum decoherence | cryogenic dilution refrigerator
+A: Decoherence occurs when stray heat, vibration, or electromagnetic noise collapses fragile qubit states—requiring superconducting quantum chips to operate near absolute zero (~15 millikelvin).
+
+Q: what is shors algorithm | quantum factoring threat
+A: Discovered by Peter Shor in 1994, Shor's quantum algorithm factors large integers exponentially faster than classical computers—threatening RSA encryption once fault-tolerant quantum hardware scales up.
+
+Q: what is grovers algorithm | quadratic unstructured search
+A: Grover's quantum search algorithm finds a target item inside an unsorted database of N entries in O(√N) evaluations compared to O(N) classical checks.
+
+Q: what is quantum key distribution | bb84 protocol
+A: Quantum Key Distribution (QKD) uses single polarized photons to share encryption keys—any eavesdropper measuring the photons disturbs their quantum states, immediately alerting both parties.
+
+Q: what is quantum supremacy advantage | nisq era
+A: Quantum advantage occurs when a quantum processor solves a specialized mathematical or simulation task faster than the world's fastest classical supercomputers during today's Noisy Intermediate-Scale Quantum (NISQ) era.
+
+Q: ac vs dc current | alternating vs direct current
+A: Direct Current (DC, from batteries and solar panels) flows steadily in one direction, while Alternating Current (AC, from power grids at 50 Hz in India / 60 Hz in US) reverses direction periodically for efficient long-distance transformer transmission.
+
+Q: what is transformer working principle | step up vs step down
+A: A transformer transfers AC electrical energy between coils via mutual electromagnetic induction (V1/V2 = N1/N2)—step-up transformers raise voltage for low-loss grid lines, while step-down transformers lower voltage for homes.
+
+Q: what is diode p n junction | forward vs reverse bias
+A: A semiconductor diode conducts current easily in forward bias (anode positive, overcoming ~0.7V silicon barrier) and blocks current in reverse bias—acting as a one-way electrical valve.
+
+Q: what is bridge rectifier | ac to dc conversion
+A: A full-wave bridge rectifier arranges four diodes to flip negative AC half-cycles positive, followed by a smoothing filter capacitor and voltage regulator to produce clean DC power.
+
+Q: what is zener diode | voltage regulation
+A: Designed to operate safely in reverse breakdown voltage, a Zener diode clamps output voltage steady across sensitive electronic circuits despite input fluctuations.
+
+Q: what is bjt vs mosfet transistor | switching and amplification
+A: A BJT (Bipolar Junction Transistor) is a current-controlled device (Base current controls Collector current), while a MOSFET is a voltage-controlled field-effect transistor with ultra-low gate power—powering CPUs and EV motor controllers.
+
+Q: what is operational amplifier | op amp virtual ground
+A: An Op-Amp is a high-gain differential voltage amplifier used in inverting, non-inverting, summing, and active filter circuits—negative feedback keeps its two input pins at virtually equal voltage.
+
+Q: what is 555 timer ic | astable vs monostable mode
+A: The classic 555 Timer IC operates in Monostable mode (generating a single timed pulse per trigger) or Astable mode (generating continuous square-wave clock pulses for LED blinkers and buzzers).
+
+Q: what is power factor in ac circuits | active vs reactive power
+A: Power factor (cos φ) is the ratio of real working power (kW) to apparent power (kVA)—adding capacitor banks corrects inductive motor lag closer to unity (1.0) to cut electricity penalties.
+
+Q: what is earthing and mcb vs rccb | electrical safety
+A: Earthing routes fault current safely into the ground; an MCB trips on overcurrent/short circuits to protect wires, while an RCCB/ELCB detects tiny earth-leakage imbalances (30 mA) to prevent fatal human electric shocks.
+
+Q: what is solar inverter mppt | maximum power point tracking
+A: An MPPT charge controller continuously adjusts voltage and current load on solar panels to extract peak wattage across changing sunlight and temperature conditions.
+
+Q: taj mahal agra | mughal marble architecture
+A: Built in Agra on the Yamuna bank by Emperor Shah Jahan in memory of Mumtaz Mahal, the ivory-white marble Taj Mahal blends Persian, Islamic, and Indian architecture with symmetrical gardens and optical-illusion minarets.
+
+Q: great wall of china | ancient defensive engineering
+A: Stretching over 21,000 km across northern China's mountains and deserts, the Great Wall was built and linked across dynasties using tamped earth, stone, brick, and sticky-rice mortar.
+
+Q: petra jordan | rose red rock cut city
+A: Carved directly into rose-red sandstone cliffs in southern Jordan by the Nabataeans over 2,000 years ago, Petra is famous for Al-Khazneh (The Treasury) and sophisticated desert water-conduit engineering.
+
+Q: colosseum rome | flavian amphitheater
+A: Completed in 80 CE in Rome, the elliptical stone-and-concrete Colosseum held up to 50,000 spectators with vaulted arches, retractable awnings, and an underground hypogeum arena floor.
+
+Q: machu picchu peru | inca citadel in the clouds
+A: Perched 2,430 meters high in the Peruvian Andes, the 15th-century Inca citadel of Machu Picchu showcases earthquake-resistant mortarless ashlar stone masonry and agricultural terraces.
+
+Q: chichen itza mexico | el castillo maya pyramid
+A: Built by the Maya civilization in Yucatán, Mexico, the step pyramid El Castillo aligns with solar equinoxes so afternoon sunlight casts a descending feathered-serpent shadow down its northern balustrade.
+
+Q: christ the redeemer rio | art deco monument
+A: Standing 30 meters tall atop Mount Corcovado overlooking Rio de Janeiro, Brazil, Christ the Redeemer is an Art Deco reinforced-concrete and soapstone statue completed in 1931.
+
+Q: great pyramid of giza | khufu ancient wonder
+A: Built around 2560 BCE as Pharaoh Khufu's tomb, the Great Pyramid of Giza originally stood 146.6 meters tall using ~2.3 million limestone and granite blocks—the oldest and sole surviving Ancient World Wonder.
+
+Q: burj khalifa dubai | tallest building engineering
+A: Rising 828 meters (163 floors) in Dubai, Burj Khalifa uses a Y-shaped buttressed-core structural system and stepped setbacks to confuse wind vortices and prevent dangerous sway.
+
+Q: sydney opera house | precast concrete sail shells
+A: Designed by Danish architect Jørn Utzon on Sydney Harbour, Australia, the Sydney Opera House features iconic interlocking precast concrete rib shells derived from sections of a single sphere.
+
+Q: why do flamingos turn pink | carotenoid diet
+A: Flamingos hatch with gray feathers and gradually turn vibrant pink from natural carotenoid pigments (astaxanthin) found in the brine shrimp and blue-green algae they eat!
+
+Q: why do golf balls have dimples | boundary layer aerodynamics
+A: Dimples create a thin turbulent air layer clinging to the golf ball, shrinking the low-pressure wake behind it and cutting aerodynamic drag so it flies roughly twice as far as a smooth ball!
+
+Q: which animal has square shaped poop | wombat
+A: Australian wombats are the only known animals producing cube-shaped droppings—formed by varying elasticity along their intestinal walls so cubes stack neatly without rolling away to mark territory!
+
+Q: why does helium make your voice sound high pitched | speed of sound
+A: Sound travels nearly three times faster in lightweight helium gas than in air, raising the resonant frequencies of your vocal tract cavities without changing vocal cord vibration rate.
+
+Q: why do ship portholes have round brass frames | watertight pressure
+A: Round portholes distribute hull stress evenly without weak corners and seal tightly against deep ocean wave pressure using evenly spaced locking dogs.
+
+Q: riddle what has a neck with no head and two arms with no hands
+A: A shirt!
+
+Q: riddle what gets sharper the more you use it
+A: Your brain!
+
+Q: riddle what has four wheels and flies
+A: A garbage truck!
+
+Q: riddle what can you catch without throwing anything
+A: A cold!
+
+Q: riddle what has one head one foot and four legs
+A: A bed!
+
+Q: riddle what goes up and down without moving an inch
+A: Temperature or a staircase!
+
+Q: riddle what belongs to you alone yet others say it much more often
+A: Your name!
+
+Q: riddle what has keys that open zero doors yet fills a room with music
+A: A piano!
+
+Q: semma partner part 12 done | massive dataset
+A: Vera level partner! Part 12-um add panna RK AI innum massive encyclopedia aayiduchu!
+
+Q: namma rk ai epdi iruku ippo | dataset status check
+A: Blockchain, Quantum Computing, Electrical Engineering, World Wonders, Distributed Systems, Robotics, Cosmology, Indian Geography, CSE, Web Dev, AI, and Thanglish ellame packed-aa ready-aa iruku—GitHub-la commit pannitu Ctrl + Shift + R pottu test pannunga!
+
+Q: vanakkam nanba part 13 ready aa | hi partner semester 3 | hello thozha
+A: Vanakkam partner! Part 13 full power-oda ready-aa iruku—innaiku Sem 3 CSE core subjects, Linux networking, World Capitals, illa casual chat-aa?
+
+Q: enna panra partner ippo | enna seiringa dosth | free aa irukiya nanba
+A: Unga dataset-ku innum 200+ brand-new exam & GK Q&A pairs add pannitu iruken! Neenga enna pannitu irukinga?
+
+Q: afternoon tea time aacha | coffee kudichacha partner | snacks break
+A: Oru hot filter coffee or ginger tea kudicha brain instant-aa refresh aagidum! Neenga break eduthuteengala?
+
+Q: night dinner mudinjadha | sapadu aacha partner | hungry vibes
+A: Time-ku nalla healthy-aa sapdunga partner—body fit-aa irundha dhaan coding-um exam prep-um sharp-aa pogum!
+
+Q: romba bore adikudhu partner | bore da thozha | time pass venum
+A: Bore adicha World Capitals & Currencies rapid quiz podalam, illa Linux networking tricks kathukalam, illa oru riddle podalama?
+
+Q: sem 3 subjects kastama iruku | third semester tips | cse core subjects
+A: Sem 3 dhaan CSE-oda real foundation! DSA, OS, OOP, DPCO, and SE ovvoru subject-layum neat diagrams + algorithms practice panna S or A+ grade easy!
+
+Q: 12 mark question structure | anna university answer writing | exam tips
+A: Definition + Block Diagram/Architecture + Step-by-Step Algorithm/Working + Worked Example + Advantages/Disadvantages. Indha 5 sections irundha full marks guarantee!
+
+Q: innaiku semma mood | happy day partner | positive vibes
+A: Adhu! Indha momentum-a apdiye maintain pannunga—innaiku ella targets-um super-aa mudiyum!
+
+Q: konjam rest edukanum | tired eyes | screen break venum
+A: Screen-a close pannitu 10 nimisham kanna moodi relax pannunga—nalla rest edutha dhaan brain sharp-aa yosikkum!
+
+Q: abstract data type | adt in data structures
+A: An Abstract Data Type (ADT) defines a data model purely by its logical behavior and supported operations (like Stack push/pop or List insert/delete), hiding underlying array or pointer implementation details.
+
+Q: polynomial addition using linked list | application of linked list
+A: Each node stores coefficient, exponent, and next pointer in descending power order; traversing both lists merges matching exponents by adding coefficients and appends remaining terms in O(m + n) time.
+
+Q: circular linked list advantages | josephus problem
+A: In a circular linked list, the last node's next pointer links back to the head—allowing traversal from any node, round-robin CPU task scheduling, and solving the Josephus elimination problem cleanly.
+
+Q: infix to postfix conversion using stack | operator precedence
+A: Scan infix left-to-right: output operands immediately, push '(' onto stack, pop operators up to '(' on ')', and pop operators with higher/equal precedence (respecting right-associative '^') before pushing the current operator.
+
+Q: balancing symbols using stack | parenthesis checker
+A: Push opening brackets '(', '{', '[' onto a stack; on each closing bracket, pop the top element and verify it matches—if mismatched or the stack isn't empty at the end, the expression is unbalanced.
+
+Q: avl tree rotations | ll rr lr rl rotation
+A: When insertion/deletion makes a node's balance factor (height_left - height_right) exceed ±1, AVL trees rebalance via single rotations (LL right-rotate, RR left-rotate) or double rotations (LR left-then-right, RL right-then-left).
+
+Q: b tree insertion node splitting | multiway search tree
+A: In a B-Tree of order m (max m-1 keys per node), inserting into a full leaf splits the node into two halves around the median key and promotes that median key upward to the parent node.
+
+Q: heapify algorithm | build max heap time complexity
+A: Floyd's bottom-up Build-Max-Heap calls Max-Heapify from the last internal node (⌊n/2⌋ - 1) down to root 0—running in linear O(n) time rather than O(n log n).
+
+Q: graph representations | incidence matrix vs adjacency list
+A: An Incidence Matrix (V × E) records vertex-edge incidence, an Adjacency Matrix (V × V) stores edge weights in O(1) lookup, and an Adjacency List stores neighbor chains in compact O(V + E) space.
+
+Q: prims vs kruskals algorithm comparison | minimum spanning tree
+A: Prim's grows a single connected tree from one start vertex in O(E log V) using a priority queue (best for dense graphs), while Kruskal's sorts all edges globally and uses Union-Find in O(E log E) (best for sparse graphs).
+
+Q: open addressing collision resolution | linear quadratic double hashing
+A: Open addressing stores all keys inside the hash table array: Linear Probing checks (h + i) % m (causes primary clustering), Quadratic Probing checks (h + i^2) % m, and Double Hashing uses (h1 + i·h2) % m.
+
+Q: rehashing and load factor | hash table resizing
+A: Load factor α = n / m measures hash table fullness; when α exceeds ~0.75, rehashing allocates a new prime-sized table roughly twice as large and reinserts all keys to restore O(1) lookups.
+
+Q: monolithic kernel vs microkernel vs hybrid kernel
+A: Monolithic kernels (Linux) run drivers, file systems, and IPC inside kernel space for speed; Microkernels (Minix, QNX) run minimal IPC/scheduling in kernel and services in user space for fault isolation; Hybrid kernels (Windows NT) combine both.
+
+Q: dining philosophers problem | deadlock solution
+A: Five philosophers share five chopsticks; deadlock is prevented by allowing at most four philosophers at the table, picking up both chopsticks atomically, or making one philosopher pick up the right chopstick before the left.
+
+Q: bounded buffer producer consumer problem | semaphores
+A: Synchronized using three semaphores: mutex (binary semaphore protecting buffer access), empty (initialized to N free slots), and full (initialized to 0 filled slots) so producers wait when full and consumers wait when empty.
+
+Q: contiguous vs non contiguous memory allocation | first best worst fit
+A: First-Fit allocates the first free hole big enough (fast), Best-Fit searches for the smallest sufficient hole (leaves tiny unusable fragments), and Worst-Fit picks the largest hole to leave usable remainders.
+
+Q: translation lookaside buffer | tlb hit ratio
+A: The TLB is a high-speed hardware associative cache storing recent virtual-page-to-physical-frame translations—a TLB hit avoids an extra RAM page-table lookup, cutting memory access latency nearly in half.
+
+Q: demand paging steps | page fault handling routine
+A: On invalid page reference, hardware traps to OS → verify valid virtual address → locate free RAM frame → read page from swap disk → update page table valid bit → restart the interrupted instruction.
+
+Q: beladys anomaly | fifo page replacement flaw
+A: Belady's Anomaly occurs in FIFO page replacement where allocating more physical RAM frames paradoxically increases the total number of page faults for certain reference strings (like 1,2,3,4,1,2,5,1,2,3,4,5).
+
+Q: tree structured vs acyclic graph directory | file systems
+A: Tree-structured directories organize files into hierarchical folders without sharing, whereas Acyclic-Graph directories allow multiple users to share common subdirectories and files via hard or symbolic links.
+
+Q: static vs dynamic binding in c++ | early vs late binding
+A: Early (static) binding resolves overloaded functions and non-virtual calls at compile time for zero overhead, while late (dynamic) binding resolves virtual function calls at runtime via the object's vptr and class vtable.
+
+Q: constructor types in c++ | default parameterized copy move
+A: C++ supports Default constructors (no args), Parameterized constructors, Copy constructors (const ClassName&), and Move constructors (ClassName&&) that transfer heap resources without deep copying.
+
+Q: exception handling stack unwinding in c++ | noexcept
+A: When an exception is thrown in C++, stack unwinding destroys all local automatic objects in reverse construction order from the throw point back to the matching catch handler.
+
+Q: file stream classes in c++ | ifstream ofstream fstream
+A: C++ <fstream> provides ifstream for reading files, ofstream for writing files, and fstream for bidirectional read/write operations using open modes like ios::in, ios::out, ios::app, and ios::binary.
+
+Q: generic programming function template vs class template in c++
+A: Function templates (template <typename T> T add(T a, T b)) generate type-safe functions automatically, while class templates (like std::vector<T>) parameterize entire data structures over arbitrary types.
+
+Q: java access modifiers | public protected default private
+A: "private" restricts access to the same class; default (package-private) allows same package; "protected" allows same package plus subclasses; "public" allows access from anywhere.
+
+Q: java package and import | classpath
+A: Packages group related Java classes into namespaces (preventing naming collisions and controlling access), while "import" brings external package classes into scope without typing fully qualified names.
+
+Q: java thread lifecycle | new runnable blocked waiting timed waiting terminated
+A: A Java Thread starts in NEW, enters RUNNABLE upon start(), moves to BLOCKED/WAITING/TIMED_WAITING during lock contention or sleep()/wait(), and finishes in TERMINATED after run() completes.
+
+Q: synchronized method vs synchronized block in java | inter thread communication
+A: Synchronized blocks lock only the critical section object rather than the entire method for higher concurrency; wait(), notify(), and notifyAll() coordinate threads holding an object's intrinsic monitor lock.
+
+Q: java io byte stream vs character stream | bufferedreader
+A: Byte streams (InputStream/OutputStream) handle raw 8-bit binary data like images, while Character streams (Reader/Writer, BufferedReader) handle 16-bit Unicode text with automatic encoding translation.
+
+Q: demorgans theorems | boolean algebra duality
+A: De Morgan's Laws state: (A + B)' = A' · B' (NOR equals bubbled AND) and (A · B)' = A' + B' (NAND equals bubbled OR)—essential for converting logic circuits into universal NAND-only or NOR-only gates.
+
+Q: carry look ahead adder vs ripple carry adder
+A: Ripple-Carry Adders propagate carry bits sequentially through every full adder (slow O(n) delay), whereas Carry Look-Ahead Adders compute all carries in parallel using Generate (Gi = Ai·Bi) and Propagate (Pi = Ai⊕Bi) signals.
+
+Q: magnitude comparator | 1 bit 4 bit comparator
+A: A Magnitude Comparator compares two binary numbers A and B and activates one of three outputs: A > B, A = B (using XNOR gates per bit), or A < B.
+
+Q: synchronous counter vs asynchronous ripple counter
+A: In an asynchronous ripple counter, flip-flops trigger sequentially from the previous stage's output (causing cumulative propagation delay), whereas a synchronous counter drives all flip-flops simultaneously with one common clock.
+
+Q: shift register types | siso sipo piso pipo
+A: Shift registers move binary bits on each clock edge in four configurations: Serial-In Serial-Out (SISO), Serial-In Parallel-Out (SIPO), Parallel-In Serial-Out (PISO), and Parallel-In Parallel-Out (PIPO).
+
+Q: booth multiplication algorithm | signed binary numbers
+A: Booth's algorithm multiplies signed 2's complement numbers efficiently by inspecting adjacent bit pairs (01 adds multiplicand, 10 subtracts multiplicand, 00/11 only shifts), speeding up strings of 1s.
+
+Q: ieee 754 floating point format | single vs double precision
+A: IEEE 754 single precision (32-bit) uses 1 sign bit, 8 biased exponent bits (bias 127), and 23 mantissa bits; double precision (64-bit) uses 1 sign bit, 11 exponent bits (bias 1023), and 52 mantissa bits.
+
+Q: pipeline hazards | structural data control hazard
+A: Structural hazards arise from hardware resource conflicts; Data hazards arise from instruction dependencies (solved via forwarding/stalling); Control hazards arise from branch jumps (solved via branch prediction).
+
+Q: waterfall vs v model vs incremental model | software engineering
+A: Waterfall flows linearly through phases; the V-Model pairs every development stage with a corresponding testing level; the Incremental Model delivers working software modules in successive functional releases.
+
+Q: data flow diagram | dfd level 0 context diagram
+A: A DFD models how data moves through processes, data stores, and external entities—Level 0 (Context Diagram) depicts the entire system as one single process interacting with external actors.
+
+Q: equivalence partitioning and boundary value analysis | black box testing
+A: Equivalence Partitioning divides input domains into valid/invalid classes to cut redundant test cases, while Boundary Value Analysis tests edge values (min-1, min, min+1, max-1, max, max+1) where bugs cluster.
+
+Q: alpha testing vs beta testing | acceptance testing
+A: Alpha testing is performed by internal QA/users at the developer's site before release, whereas Beta testing is conducted by real end-users in their own environments to catch field issues before final launch.
+
+Q: software maintenance types | corrective adaptive perfective preventive
+A: Corrective fixes post-release bugs, Adaptive updates software for new OS/hardware environments, Perfective adds new user features/performance improvements, and Preventive refactors code to avert future failures.
+
+Q: linux ip addr vs ifconfig | network interface check
+A: "ip addr show" (or "ip a") is the modern Linux command replacing legacy "ifconfig" to inspect IPv4/IPv6 addresses, MAC addresses, and UP/DOWN states of network interfaces.
+
+Q: linux ss vs netstat | open ports and sockets
+A: "ss -tulnp" (Socket Statistics) rapidly lists all listening TCP/UDP ports and owning process IDs on Linux, replacing the slower legacy "netstat" utility.
+
+Q: linux traceroute and mtr | packet path diagnostics
+A: "traceroute" sends packets with incrementing TTL values to reveal every router hop to a destination, while "mtr" combines ping and traceroute in real time to pinpoint packet loss per hop.
+
+Q: linux dig and nslookup | dns troubleshooting
+A: "dig domain.com +short" queries DNS servers directly for A, AAAA, MX, NS, and TXT records with full TTL and query-time diagnostics, outperforming legacy "nslookup".
+
+Q: linux curl vs wget | http cli tools
+A: "curl" tests REST APIs, sends custom HTTP headers/JSON payloads, and inspects response codes, while "wget" excels at recursive file downloads and resuming interrupted transfers over HTTP/FTP.
+
+Q: linux tcpdump | command line packet capture
+A: "sudo tcpdump -i eth0 port 80" captures live raw network packets directly in a headless Linux server terminal and saves .pcap files for deep inspection in Wireshark.
+
+Q: linux ufw and iptables | host firewall configuration
+A: UFW (Uncomplicated Firewall) provides simple commands like "ufw allow 22/tcp" on Ubuntu/Debian to configure underlying Linux netfilter/iptables packet-filtering rules safely.
+
+Q: capital and currency of japan and south korea
+A: Japan's capital is Tokyo and its currency is the Japanese Yen (JPY); South Korea's capital is Seoul and its currency is the South Korean Won (KRW).
+
+Q: capital and currency of united kingdom germany france
+A: The UK's capital is London (Pound Sterling, GBP); Germany's capital is Berlin (Euro, EUR); France's capital is Paris (Euro, EUR).
+
+Q: capital and currency of australia and canada
+A: Australia's capital is Canberra (not Sydney!) with the Australian Dollar (AUD); Canada's capital is Ottawa (not Toronto!) with the Canadian Dollar (CAD).
+
+Q: capital and currency of brazil and argentina
+A: Brazil's capital is Brasília (Brazilian Real, BRL); Argentina's capital is Buenos Aires (Argentine Peso, ARS).
+
+Q: capital and currency of uae and saudi arabia
+A: The UAE's capital is Abu Dhabi (UAE Dirham, AED); Saudi Arabia's capital is Riyadh (Saudi Riyal, SAR).
+
+Q: capital and currency of singapore malaysia thailand indonesia
+A: Singapore (Singapore Dollar, SGD); Malaysia's capital is Kuala Lumpur (Malaysian Ringgit, MYR); Thailand's capital is Bangkok (Thai Baht, THB); Indonesia's capital is Jakarta (Indonesian Rupiah, IDR).
+
+Q: capital and currency of nepal bhutan sri lanka bangladesh
+A: Nepal's capital is Kathmandu (Nepalese Rupee, NPR); Bhutan's capital is Thimphu (Ngultrum, BTN); Sri Lanka's legislative capital is Sri Jayawardenepura Kotte / commercial capital Colombo (Sri Lankan Rupee, LKR); Bangladesh's capital is Dhaka (Bangladeshi Taka, BDT).
+
+Q: capital and currency of switzerland norway sweden
+A: Switzerland's de facto capital is Bern (Swiss Franc, CHF); Norway's capital is Oslo (Norwegian Krone, NOK); Sweden's capital is Stockholm (Swedish Krona, SEK).
+
+Q: capital and currency of south africa egypt kenya
+A: South Africa has three capitals—Pretoria (administrative), Cape Town (legislative), Bloemfontein (judicial)—using the South African Rand (ZAR); Egypt's capital is Cairo (Egyptian Pound, EGP); Kenya's capital is Nairobi (Kenyan Shilling, KES).
+
+Q: riddle what has a ring yet no finger and talks without a mouth
+A: A telephone!
+
+Q: riddle what gets sharper the more you use it
+A: Your brain!
+
+Q: riddle what has keys that open zero locks yet fills a room with music
+A: A piano!
+
+Q: riddle what has one eye yet cannot see a single thing
+A: A needle!
+
+Q: riddle what belongs to you alone yet everyone else uses it far more
+A: Your name!
+
+Q: riddle what can you break without touching or holding it
+A: A promise!
+
+Q: riddle what has many teeth but never bites
+A: A comb!
+
+Q: riddle what goes up when rain comes down
+A: An umbrella!
+
+Q: semma partner part 13 done | massive exam dataset
+A: Vera level partner! Part 13-um add panna Anna University Sem 3 CSE core subjects, Linux networking, World Capitals, and Thanglish ellame rock-solid-aa ready aayiduchu!
+
+Q: namma rk ai epdi iruku ippo | dataset status check
+A: GitHub-la dataset.txt commit pannitu Ctrl + Shift + R pottu RK AI header-la irukura total topics count paarunga—ella subjects-um sharp-aa ready-aa iruku!
+
 
 
