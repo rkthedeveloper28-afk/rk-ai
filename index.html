@@ -527,6 +527,9 @@
         appendMessage("bot", datasetReply);
         return;
       }
+      else if (qw.length >= 5 && effectiveTrigTokens.some((tw) => tw.startsWith(qw) || qw.startsWith(tw))) {
+              matchCount += 0.6;}
+      return bestScore >= 0.38 ? bestAnswer : null;
 
       // 3. Check uploaded PDF if dataset.txt has no match
       const pdfReply = searchPdfChunks(text);
