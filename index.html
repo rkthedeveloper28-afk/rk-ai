@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0f19" />
   <title>RK AI</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="apple-touch-icon" href="./logo.jpg" />
+  <link rel="manifest" href="./manifest.json" />
   <!-- PDF.js CDN for client-side PDF text extraction -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -21,6 +24,7 @@
       display: flex;
       flex-direction: column;
       height: 100vh;
+      height: 100dvh;
       max-width: 760px;
       margin: 0 auto;
       border-left: 1px solid #1f2937;
@@ -29,9 +33,9 @@
 
     /* Header */
     header {
-      background: rgba(17, 24, 39, 0.95);
+      background: rgba(17, 24, 39, 0.96);
       backdrop-filter: blur(10px);
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-bottom: 1px solid #1f2937;
       display: flex;
       justify-content: space-between;
@@ -43,16 +47,21 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
-    .rk-heart-logo {
-      width: 38px;
-      height: 38px;
+    .rk-logo-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6);
       -webkit-background-clip: text;
@@ -62,19 +71,23 @@
     .brand-sub {
       font-size: 11px;
       color: #9ca3af;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-btns {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-shrink: 0;
     }
 
     .btn-pill {
       background: #1f2937;
       color: #e5e7eb;
       border: 1px solid #374151;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 20px;
       font-size: 12px;
       font-weight: 600;
@@ -83,7 +96,7 @@
     }
 
     .btn-pill:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     .btn-pdf {
@@ -109,6 +122,7 @@
       border-bottom: 1px solid #1e3a8a;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     /* Chat Area */
@@ -122,8 +136,32 @@
       scroll-behavior: smooth;
     }
 
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 88%;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+    }
+
+    .bot-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #38bdf8;
+      flex-shrink: 0;
+    }
+
     .msg {
-      max-width: 84%;
       padding: 11px 14px;
       border-radius: 16px;
       font-size: 14.5px;
@@ -132,15 +170,13 @@
       white-space: pre-wrap;
     }
 
-    .msg.user {
-      align-self: flex-end;
+    .msg-row.user .msg {
       background: linear-gradient(135deg, #2563eb, #3b82f6);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
 
-    .msg.bot {
-      align-self: flex-start;
+    .msg-row.bot .msg {
       background: #111827;
       color: #f3f4f6;
       border: 1px solid #1f2937;
@@ -227,19 +263,7 @@
 
   <header>
     <div class="brand-box">
-      <!-- Heart-Framed RK Emblem -->
-      <svg class="rk-heart-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="rkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38bdf8" />
-            <stop offset="50%" stop-color="#818cf8" />
-            <stop offset="100%" stop-color="#ec4899" />
-          </linearGradient>
-        </defs>
-        <path d="M50 88 C20 68, 6 48, 6 30 C6 16, 17 6, 30 6 C39 6, 46 11, 50 18 C54 11, 61 6, 70 6 C83 6, 94 16, 94 30 C94 48, 80 68, 50 88 Z"
-              fill="rgba(56, 189, 248, 0.12)" stroke="url(#rkGrad)" stroke-width="5" />
-        <text x="50" y="54" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="900" letter-spacing="1">RK</text>
-      </svg>
+      <img src="./logo.jpg" alt="RK AI Logo" class="rk-logo-img" />
       <div>
         <div class="brand-title">RK AI</div>
         <div class="brand-sub" id="statusText">Loading dataset.txt...</div>
@@ -256,7 +280,7 @@
 
   <div id="pdfBanner">
     <span id="pdfNameLabel">📄 PDF Loaded</span>
-    <span style="font-size:11px;opacity:0.85;">Ask anything from PDF or dataset</span>
+    <span style="font-size:11px;opacity:0.85;">Ask from PDF or dataset</span>
   </div>
 
   <div id="chatBox"></div>
@@ -275,7 +299,6 @@
   </div>
 
   <script>
-    // Configure PDF.js worker
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -291,12 +314,18 @@
     const pdfBanner = document.getElementById("pdfBanner");
     const clearPdfBtn = document.getElementById("clearPdfBtn");
 
-    // Normalize repeated letters ("hiii" -> "hi", "superrr" -> "super") while keeping 1-letter words ("c", "y")
+    // Normalize repeated letters ("haay" -> "hi", "superrr" -> "super") and common spelling variants
     function normalizeText(str) {
       return str
         .toLowerCase()
         .replace(/[^\w\s+]/g, " ")
         .replace(/(.)\1{2,}/g, "$1")
+        .replace(/\b(hay|haay|hai|hy|hii|heyy|hlo)\b/g, "hi")
+        .replace(/\b(tq|thx|tnx|thanku|ty)\b/g, "thanks")
+        .replace(/\b(k|kk|oky|okie|okay)\b/g, "ok")
+        .replace(/\b(epdi|eppdi)\b/g, "eppadi")
+        .replace(/\b(enaku|enakku)\b/g, "enaku")
+        .replace(/\b(vedio|vedios|videos)\b/g, "video")
         .replace(/\s+/g, " ")
         .trim();
     }
@@ -307,7 +336,7 @@
       return clean.split(" ").filter(Boolean);
     }
 
-    // Parse dataset.txt (supports Q:/A: blocks and plain paragraph blocks)
+    // Parse dataset.txt (supports Q:/A: blocks and plain text paragraphs)
     function parseDataset(rawText) {
       const blocks = rawText.split(/\r?\n\s*\r?\n/);
       const pairs = [];
@@ -330,18 +359,17 @@
             pairs.push({ q: qText, a: aText });
           }
         } else {
-          // Fallback for plain text knowledge paragraphs
           const fullText = lines.join(" ");
-          pairs.push({ q: fullText.slice(0, 120), a: fullText });
+          pairs.push({ q: fullText.slice(0, 140), a: fullText });
         }
       }
       return pairs;
     }
 
-    // Load dataset.txt from GitHub Pages repo root
+    // Always fetch latest dataset.txt (never use stale browser cache)
     async function loadDataset() {
       try {
-        const res = await fetch(`dataset.txt?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`./dataset.txt?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("dataset.txt not found");
         const text = await res.text();
         datasetPairs = parseDataset(text);
@@ -349,7 +377,7 @@
         appendMessage("bot", "Vanakkam! I am RK AI. Ask me anything in English or Thanglish, or upload a PDF with + PDF!");
       } catch (err) {
         statusText.textContent = "Offline / No dataset.txt";
-        appendMessage("bot", "Could not load dataset.txt. Make sure dataset.txt is in the same folder as index.html.");
+        appendMessage("bot", "Could not load dataset.txt. Check that dataset.txt is in the repository root.");
       }
     }
 
@@ -373,7 +401,7 @@
           const cleanTrig = normalizeText(trig);
           if (!cleanTrig) continue;
 
-          // 1. Exact match wins immediately (handles 1-word pings like "hi", "ok", "c", "os", "rk", "bye")
+          // 1. Exact phrase or 1-word match wins immediately
           if (cleanQuery === cleanTrig) {
             return item.a;
           }
@@ -394,7 +422,7 @@
 
           if (matchCount > 0) {
             const unionSize = Math.max(effectiveQueryTokens.length, effectiveTrigTokens.length);
-            const score = (matchCount / unionSize) + (matchCount * 0.12);
+            const score = (matchCount / unionSize) + (matchCount * 0.14);
 
             if (score > bestScore) {
               bestScore = score;
@@ -404,7 +432,7 @@
         }
       }
 
-      return bestScore >= 0.45 ? bestAnswer : null;
+      return bestScore >= 0.28 ? bestAnswer : null;
     }
 
     // Search uploaded PDF chunks without locking unrelated topics
@@ -430,7 +458,7 @@
         }
       }
 
-      if (bestScore >= 0.4 && bestChunk) {
+      if (bestScore >= 0.35 && bestChunk) {
         return `📄 From ${activePdfName}:\n${bestChunk}`;
       }
       return null;
@@ -451,10 +479,23 @@
     }
 
     function appendMessage(sender, text) {
-      const div = document.createElement("div");
-      div.className = `msg ${sender}`;
-      div.textContent = text;
-      chatBox.appendChild(div);
+      const row = document.createElement("div");
+      row.className = `msg-row ${sender}`;
+
+      if (sender === "bot") {
+        const avatar = document.createElement("img");
+        avatar.src = "./logo.jpg";
+        avatar.alt = "RK";
+        avatar.className = "bot-avatar";
+        row.appendChild(avatar);
+      }
+
+      const bubble = document.createElement("div");
+      bubble.className = "msg";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+
+      chatBox.appendChild(row);
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
@@ -480,7 +521,7 @@
         return;
       }
 
-      // 2. Check dataset.txt FIRST (ensures smooth topic switching even when a PDF is loaded)
+      // 2. Check dataset.txt FIRST so topics switch smoothly even when a PDF is active
       const datasetReply = findBestDatasetReply(text);
       if (datasetReply) {
         appendMessage("bot", datasetReply);
@@ -530,7 +571,6 @@
           fullText += pageStr + "\n\n";
         }
 
-        // Split PDF text into ~450-character searchable chunks
         const sentences = fullText.replace(/\s+/g, " ").split(/(?<=[.?!])\s+/);
         pdfChunks = [];
         let currentChunk = "";
@@ -576,6 +616,10 @@
       chatBox.innerHTML = "";
       appendMessage("bot", "Chat cleared! Pudhu topic kelunga nanba.");
     };
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
 
     loadDataset();
   </script>
